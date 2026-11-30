@@ -160,6 +160,45 @@ export const POST_B: Slide[] = [
 export const PostA: React.FC = () => <SlideView s={POST_A[useCurrentFrame()]} />;
 export const PostB: React.FC = () => <SlideView s={POST_B[useCurrentFrame()]} />;
 
+// ---------- Lectio Divina (post de feed, reutilizable por props) ----------
+export type LectioProps = { fecha: string; cita: string; verso: string; oro: string[]; preguntas: string[]; foto?: string };
+export const Lectio: React.FC<LectioProps> = ({ fecha, cita, verso, oro, preguntas, foto }) => (
+  <Fondo>
+    {/* foto opcional de fondo con velo oscuro para legibilidad */}
+    {foto ? (
+      <AbsoluteFill>
+        <Img src={staticFile(foto)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(22,15,43,0.72) 0%, rgba(22,15,43,0.86) 55%, rgba(22,15,43,0.95) 100%)" }} />
+      </AbsoluteFill>
+    ) : null}
+    <AbsoluteFill style={{ padding: "90px 80px", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
+      <Pill>LECTIO DIVINA</Pill>
+      <div style={{ fontFamily: TXT, fontWeight: 800, fontSize: 34, color: K.tenue, marginTop: 20, letterSpacing: "0.03em" }}>{fecha}</div>
+      <div style={{ fontFamily: TXT, fontWeight: 900, fontSize: 36, color: K.oro, marginTop: 8 }}>{cita}</div>
+      <div style={{ fontFamily: TIT, fontWeight: 600, fontSize: 68, color: K.marfil, lineHeight: 1.18, marginTop: 34, maxWidth: 880 }}>
+        «{verso.split(" ").map((w, i) => {
+          const limpio = w.replace(/[.,:;¿?¡!«»]/g, "");
+          return <span key={i} style={{ color: oro.includes(limpio) ? K.oro : undefined }}>{i ? " " : ""}{w}</span>;
+        })}»
+      </div>
+      <div style={{ width: 120, height: 2, background: "rgba(248,238,221,0.3)", margin: "42px 0 32px" }} />
+      <div style={{ fontFamily: TXT, fontWeight: 900, fontSize: 32, color: K.tenue, letterSpacing: "0.08em", marginBottom: 24 }}>TRES PREGUNTAS PARA ORAR</div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 24, alignSelf: "stretch" }}>
+        {preguntas.map((q, i) => (
+          <div key={i} style={{ display: "flex", alignItems: "center", gap: 24, textAlign: "left", background: "rgba(16,10,32,0.55)", border: "1px solid rgba(248,238,221,0.16)", borderRadius: 24, padding: "22px 28px" }}>
+            <div style={{ flexShrink: 0, width: 64, height: 64, borderRadius: 999, border: `3px solid ${K.oro}`, color: K.oro, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: TIT, fontWeight: 700, fontSize: 38 }}>{i + 1}</div>
+            <div style={{ fontFamily: TXT, fontWeight: 700, fontSize: 39, color: K.marfil, lineHeight: 1.22 }}>{q}</div>
+          </div>
+        ))}
+      </div>
+      <div style={{ marginTop: "auto", paddingTop: 34, display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
+        <Img src={staticFile("adviento/logo.png")} style={{ width: 70, height: 70 }} />
+        <div style={{ fontFamily: TXT, fontWeight: 900, fontSize: 32, color: K.marfil }}>@tuoraciondiariatv</div>
+      </div>
+    </AbsoluteFill>
+  </Fondo>
+);
+
 // ---------- Tarjeta de versículo (post de feed) ----------
 export const Verso: React.FC = () => (
   <Fondo>
@@ -177,3 +216,43 @@ export const Verso: React.FC = () => (
     </AbsoluteFill>
   </Fondo>
 );
+
+// ---------- Carrusel «Santo de verdad» ----------
+const AspaMini: React.FC<{ size?: number }> = ({ size = 120 }) => (
+  <svg width={size} height={size} viewBox="-60 -60 120 120">
+    <line x1={-42} y1={-42} x2={42} y2={42} stroke={K.oro} strokeWidth={13} strokeLinecap="round" />
+    <line x1={42} y1={-42} x2={-42} y2={42} stroke={K.oro} strokeWidth={13} strokeLinecap="round" />
+  </svg>
+);
+type SantoSlide = { kicker?: string; title: string; oro?: string[]; body?: string; aspa?: boolean; big?: boolean; foot?: string };
+const SantoView: React.FC<{ s: SantoSlide }> = ({ s }) => (
+  <Fondo>
+    <AbsoluteFill style={{ padding: "96px 86px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center" }}>
+      {s.kicker && <div style={{ marginBottom: 30 }}><Pill>{s.kicker}</Pill></div>}
+      {s.aspa && <div style={{ marginBottom: 30 }}><AspaMini /></div>}
+      <div style={{ fontFamily: TIT, fontWeight: 700, fontSize: s.big ? 98 : 78, color: K.marfil, lineHeight: 1.08 }}>
+        {s.title.split(" ").map((w, i) => { const l = w.replace(/[.,:;¿?¡!«»]/g, ""); return <span key={i} style={{ color: (s.oro || []).includes(l) ? K.oro : undefined }}>{i ? " " : ""}{w}</span>; })}
+      </div>
+      {s.body && <div style={{ fontFamily: TXT, fontWeight: 700, fontSize: 46, color: K.tenue, lineHeight: 1.32, marginTop: 30, maxWidth: 850 }}>{s.body}</div>}
+      {s.foot && (
+        <div style={{ position: "absolute", bottom: 90, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
+          <div style={{ background: K.oro, color: K.noche, borderRadius: 999, padding: "16px 36px", fontFamily: TXT, fontWeight: 900, fontSize: 40 }}>{s.foot}</div>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 6 }}>
+            <Img src={staticFile("adviento/logo.png")} style={{ width: 60, height: 60 }} />
+            <div style={{ fontFamily: TXT, fontWeight: 900, fontSize: 34, color: K.marfil }}>@tuoraciondiariatv</div>
+          </div>
+        </div>
+      )}
+    </AbsoluteFill>
+  </Fondo>
+);
+export const SANTO_ANDRES: SantoSlide[] = [
+  { kicker: "SANTO DE VERDAD", title: "San Andrés también tuvo miedo", oro: ["miedo"], body: "Y aun así, lo dejó todo al instante.", aspa: true, big: true },
+  { title: "Un pescador normal", oro: ["normal"], body: "De Betsaida. Sin estudios, sin títulos, sin nada especial." },
+  { title: "Pero buscaba a Dios", oro: ["Dios"], body: "Dejó su red en cuanto Jesús dijo: «Venid y seguidme»." },
+  { title: "Corrió a por su hermano", oro: ["hermano"], body: "«Hemos encontrado al Mesías», le dijo a Pedro, y lo llevó hasta Jesús." },
+  { title: "Sin grandes discursos", oro: ["discursos"], body: "Su fuerza fue acercar a la gente a Cristo, de uno en uno." },
+  { title: "Murió en una cruz en aspa", oro: ["aspa"], body: "La pidió por humildad: no se creía digno de morir como su Señor.", aspa: true },
+  { title: "Sé tú «el primero» hoy", oro: ["«el", "primero»"], body: "Acerca a alguien a Dios esta semana.", big: true, foot: "Comenta ANDRÉS y te enviamos su oración" },
+];
+export const SantoAndres: React.FC = () => <SantoView s={SANTO_ANDRES[useCurrentFrame()]} />;
