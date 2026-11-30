@@ -9,54 +9,57 @@ B64 = base64.b64encode(open(os.path.join(HERE, "..", "remotion-adviento", "publi
 
 # ---------------------------------------------------------------- corona (icono)
 def corona_svg(encendidas=0, rosa_idx=2, blanca=False, size=172):
-    """Corona de Adviento limpia: aro verde (anillo) + 4 velas sentadas en el aro.
-    'encendidas' = cuántas llevan llama. blanca=True añade la vela blanca del Niño al centro."""
-    W = size; H = round(size * 0.70)
+    """Corona de Adviento limpia: aro verde + velas sentadas en el borde de atrás.
+    'encendidas' = cuántas velas llevan llama. blanca=True añade la vela blanca del Niño."""
     CY = 10
-    RXo, RYo, RXi, RYi = 76, 27, 50, 16
-    # aro: elipse verde + elipse blanca interior (el hueco)
+    RXo, RYo, RXi, RYi = 78, 27, 50, 15      # aro exterior / hueco
+    RXb, RYb = 62, 21                          # arco donde se apoyan las velas (borde de atrás)
+    def base_y(x):
+        return CY - RYb * math.sqrt(max(0.0, 1 - (x / RXb) ** 2))
+    # --- aro: verde relleno + hueco blanco + brillo interior continuo ---
     aro = (f'<ellipse cx="0" cy="{CY}" rx="{RXo}" ry="{RYo}" fill="#3f7a4e"/>'
            f'<ellipse cx="0" cy="{CY}" rx="{RXo}" ry="{RYo}" fill="none" stroke="#2f5e3b" stroke-width="1.4"/>'
-           f'<ellipse cx="0" cy="{CY-1}" rx="{RXi}" ry="{RYi}" fill="#ffffff"/>'
-           f'<ellipse cx="0" cy="{CY-1}" rx="{RXi}" ry="{RYi}" fill="none" stroke="#2f5e3b" stroke-width="1" opacity="0.55"/>')
-    # ramitas / brillos verdes sobre el aro
-    ramas = ""
-    for ang in (-158, -112, -68, -22, 22, 68, 112, 158):
-        r = math.radians(ang); bx = 63 * math.cos(r); by = CY + 21.5 * math.sin(r)
-        dx, dy = -math.sin(r) * 7, math.cos(r) * 7
-        ramas += f'<line x1="{bx-dx:.1f}" y1="{by-dy:.1f}" x2="{bx+dx:.1f}" y2="{by+dy:.1f}" stroke="#58925f" stroke-width="2" stroke-linecap="round" opacity="0.8"/>'
-    # bayas rojas
+           f'<ellipse cx="0" cy="{CY}" rx="{(RXo+RXi)/2:.0f}" ry="{(RYo+RYi)/2:.0f}" fill="none" stroke="#4f9560" stroke-width="2" opacity="0.6"/>'
+           f'<ellipse cx="0" cy="{CY}" rx="{RXi}" ry="{RYi}" fill="#ffffff"/>'
+           f'<ellipse cx="0" cy="{CY}" rx="{RXi}" ry="{RYi}" fill="none" stroke="#2f5e3b" stroke-width="1" opacity="0.5"/>')
+    # --- bayas: 3 racimos (2-3 bayas juntas) sobre el borde delantero ---
     bayas = ""
-    for ang in (-135, -45, 15, 135, 200, 340):
-        r = math.radians(ang); bx = 66 * math.cos(r); by = CY + 22 * math.sin(r)
-        bayas += f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="2.7" fill="#b7352a"/>'
-    # velas: 2 exteriores más bajas/adelante, 2 interiores más altas/atrás
+    for cx0 in (-34, 0, 34):
+        fy = CY + RYb * math.sqrt(max(0.0, 1 - (cx0 / (RXb + 2)) ** 2))
+        for dx, dy in ((-4, -2), (3, -1), (0, 4)):
+            bayas += f'<circle cx="{cx0+dx:.0f}" cy="{fy+dy:.0f}" r="2.6" fill="#b7352a"/>'
+    # --- velas (4 en fila sobre el borde de atrás, apoyadas en el aro) ---
     velas = ""
-    cfg = [(-55, 5, 32), (-19, -7, 40), (19, -7, 40), (55, 5, 32)]
-    for i, (x, by, h) in enumerate(cfg):
+    cfg = [(-56, 34), (-22, 38), (22, 38), (56, 34)]
+    for i, (x, h) in enumerate(cfg):
+        by = base_y(x) + 5           # un poco dentro del aro -> asentada
         ty = by - h
         rosa = (i == rosa_idx)
-        cera = "#efdce8" if rosa else "#f6eedd"
-        borde = "#bd7392" if rosa else "#cdbb93"
-        velas += f'<rect x="{x-5.5}" y="{ty}" width="11" height="{h}" rx="3" fill="{cera}" stroke="{borde}" stroke-width="1.5"/>'
-        velas += f'<rect x="{x-5.5}" y="{ty + h*0.5}" width="11" height="3" fill="#e2ab45" opacity="0.85"/>'
-        if i < encendidas:
-            velas += _llama(x, ty)
+        cera = "#efd7e7" if rosa else "#f6eedd"
+        borde = "#bd7392" if rosa else "#cbb98f"
+        velas += _vela(x, ty, by, 12, cera, borde, lit=(i < encendidas))
     if blanca:
-        x, by, h = 0, 12, 50; ty = by - h
-        velas += f'<rect x="{x-6}" y="{ty}" width="12" height="{h}" rx="3" fill="#ffffff" stroke="#d8c48e" stroke-width="1.6"/>'
-        velas += f'<rect x="{x-6}" y="{ty + h*0.5}" width="12" height="3" fill="#e2ab45" opacity="0.85"/>'
-        velas += _llama(x, ty, big=True)
-    return (f'<svg width="{W}" height="{H}" viewBox="-82 -56 164 115" xmlns="http://www.w3.org/2000/svg">'
-            f'{aro}{ramas}{bayas}{velas}</svg>')
+        x, h = 0, 44; by = base_y(x) + 5; ty = by - h
+        velas += _vela(x, ty, by, 13, "#ffffff", "#d8c48e", lit=True, big=True)
+    return (f'<svg width="{size}" height="{round(size*129/168)}" viewBox="-84 -92 168 129" '
+            f'xmlns="http://www.w3.org/2000/svg">{aro}{bayas}{velas}</svg>')
 
-def _llama(x, ty, big=False):
-    s = 1.18 if big else 1.0
-    o = 4
-    tip = ty - o - 24 * s; mid = ty - o - 11 * s
-    return (f'<line x1="{x}" y1="{ty}" x2="{x}" y2="{ty-o}" stroke="#7a5a2a" stroke-width="1.6"/>'
-            f'<path d="M{x},{ty-o} C{x+6*s},{mid} {x+5*s},{tip+6} {x},{tip} C{x-5*s},{tip+6} {x-6*s},{mid} {x},{ty-o} Z" fill="#f2b84a"/>'
-            f'<path d="M{x},{ty-o-2} C{x+3*s},{mid+1} {x+2.4*s},{tip+9} {x},{tip+7} C{x-2.4*s},{tip+9} {x-3*s},{mid+1} {x},{ty-o-2} Z" fill="#f7e3a6"/>')
+def _vela(x, ty, by, w, cera, borde, lit=False, big=False):
+    hw = w / 2
+    s = f'<rect x="{x-hw}" y="{ty}" width="{w}" height="{by-ty:.1f}" rx="3" fill="{cera}" stroke="{borde}" stroke-width="1.5"/>'
+    s += f'<rect x="{x-hw}" y="{ty + (by-ty)*0.52:.1f}" width="{w}" height="3" fill="#e2ab45" opacity="0.85"/>'
+    s += f'<line x1="{x}" y1="{ty}" x2="{x}" y2="{ty-4}" stroke="#7a5a2a" stroke-width="1.6"/>'  # pabilo
+    if lit:
+        s += _llama(x, ty - 4, big=big)
+    return s
+
+def _llama(x, top, big=False):
+    s = 1.12 if big else 1.0
+    tip = top - 22 * s; mid = top - 10 * s
+    return (f'<path d="M{x},{top} C{x+5.5*s},{mid} {x+4.5*s},{tip+5} {x},{tip} '
+            f'C{x-4.5*s},{tip+5} {x-5.5*s},{mid} {x},{top} Z" fill="#f2b04a"/>'
+            f'<path d="M{x},{top-2} C{x+2.8*s},{mid+1} {x+2.2*s},{tip+8} {x},{tip+7} '
+            f'C{x-2.2*s},{tip+8} {x-2.8*s},{mid+1} {x},{top-2} Z" fill="#f8e6ac"/>')
 
 # ---------------------------------------------------------------- lecturas completas (Leccionario, CEE)
 SEMANAS = [
