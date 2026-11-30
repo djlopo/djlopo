@@ -34,3 +34,27 @@ que el reel de la Corona de Adviento (`remotion/adviento/`).
 ---
 
 > Convenciones de producción en `CONVENCIONES.md`. Base técnica reutilizable en `remotion/adviento/`.
+
+---
+
+## Análisis competencia · @catholiclink_es (30 nov 2026)
+*Datos GetAnyAPI (no oficial), 24 posts recientes, ranking por likes+comentarios (no venían views de reels).*
+
+**Patrones que puntúan en su cuenta:**
+- **Carrusel = formato rey** (6-13 slides). Sus reels/clips flojean (~100-120 likes) vs carruseles (miles).
+- **«Comenta X y te envío el enlace por DM»** → 3.000-4.500 comentarios + lista de DMs (crecimiento + funnel).
+- **Santos como humanos cercanos** («miedos, dudas, luchas») → su post nº1 (26.817 likes).
+- **CTA interactivo** («cuéntanos cuál te tocó», «¿por quién rezas?», quizzes).
+- **Ganchos 1ª persona/relatables** («¿cuántas veces respondiste "bien, pero ocupada"?»).
+- **Vinculación litúrgica** (Adviento, Cristo Rey) rinde fuerte. Off-topic flopea (coherencia de nicho).
+
+**Ideas accionables para Tu Oración Diaria:**
+1. **Serie «Santos de verdad»**: reel/carrusel de santos relatables (sus miedos/dudas). Encaja con Vidas de Santos; valida el reel de San Andrés.
+2. **Mecánica comenta-para-DM**: «Comenta SANTO y te mando la oración del día / el rito en PDF». Dispara comentarios Y mete gente en el funnel (DM → YouTube/PDF).
+3. **Cerrar posts con CTA interactivo**: «¿Por quién rezas hoy? ⬇️» / «Cuéntanos tu intención».
+4. **Ganchos 1ª persona adaptados a oración**: «¿Cuántas veces dejas la oración "para luego"?».
+5. **Ampliar CARRUSELES** (save-bait) junto a los reels: versículo+reflexión, «3 cosas que no sabías de…», pasos. (Añadir carruseles, no solo vídeo.)
+6. **Potenciar la Lectio Divina con 3 preguntas** como pieza diaria (ya encaja con su estilo reflexión+interacción).
+7. Mantener la fuerza en **lo litúrgico** (ya lo hacemos).
+
+**Matiz:** su modelo es texto/carrusel; nuestro diferencial es el **vídeo con movimiento**. Estrategia: combinar lo mejor de ambos (reels de alcance + carruseles de guardado + mecánicas de comentario).
