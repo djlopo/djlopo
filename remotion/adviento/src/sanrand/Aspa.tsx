@@ -9,8 +9,8 @@ const back = (p: number) => Easing.out(Easing.back(1.8))(Math.min(1, Math.max(0,
 
 export type EstadoAspa = { mar: number; red: number; aspa: number; brillo: number };
 
-const L = 470; // longitud de cada viga
-const P = 285;  // media diagonal (x e y)
+const P = 300;  // media diagonal (x e y)
+const L = Math.round(2 * P * Math.SQRT2); // longitud real de cada viga (de esquina a esquina)
 
 export const AspaDefs: React.FC = () => (
   <defs>
