@@ -1,6 +1,6 @@
 import React from 'react';
 import {Composition} from 'remotion';
-import {Logo, LogoHoriz, PostA, PostB, Verso, Lectio, SantoAndres} from './marca/Slides';
+import {Logo, LogoHoriz, PostA, PostB, Verso, Lectio, SantoAndres, SantoInmaculada} from './marca/Slides';
 
 const LogoTrans: React.FC = () => <Logo plain />;
 
@@ -12,6 +12,7 @@ export const RootMarca: React.FC = () => (
     <Composition id="postA" component={PostA} durationInFrames={6} fps={1} width={1080} height={1350} />
     <Composition id="postB" component={PostB} durationInFrames={6} fps={1} width={1080} height={1350} />
     <Composition id="verso" component={Verso} durationInFrames={1} fps={1} width={1080} height={1350} />
+    <Composition id="santoInmaculada" component={SantoInmaculada} durationInFrames={7} fps={1} width={1080} height={1350} />
     <Composition id="santoAndres" component={SantoAndres} durationInFrames={7} fps={1} width={1080} height={1350} />
     <Composition id="lectio" component={Lectio} durationInFrames={1} fps={1} width={1080} height={1350}
       defaultProps={{
