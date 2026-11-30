@@ -1,0 +1,40 @@
+{
+ "total": 1683.15,
+ "sections": [
+  {
+   "label": "Introducción (Credo y primeras cuentas)",
+   "start": 0.0,
+   "end": 178.21
+  },
+  {
+   "label": "1.º · Oración en el Huerto",
+   "start": 178.21,
+   "end": 468.65
+  },
+  {
+   "label": "2.º · La Flagelación",
+   "start": 468.65,
+   "end": 759.88
+  },
+  {
+   "label": "3.º · La Coronación de espinas",
+   "start": 759.88,
+   "end": 1047.13
+  },
+  {
+   "label": "4.º · Camino del Calvario",
+   "start": 1047.13,
+   "end": 1338.51
+  },
+  {
+   "label": "5.º · La Crucifixión y Muerte",
+   "start": 1338.51,
+   "end": 1628.14
+  },
+  {
+   "label": "Salve y despedida",
+   "start": 1628.14,
+   "end": 1683.15
+  }
+ ]
+}
