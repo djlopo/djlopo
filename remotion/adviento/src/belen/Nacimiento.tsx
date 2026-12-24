@@ -11,6 +11,7 @@ const ap = (v: number, o = 0, d = 1) => back(interpolate(v, [o, o + d], [0, 1], 
 export type EstadoBelen = {
   portal: number; estrella: number; pesebre: number; sagrada: number;
   animales: number; angel: number; pastores: number; reyes: number; entorno: number;
+  nino?: number; // si se omite, el Niño aparece junto con el pesebre (reel explicativo)
 };
 
 // --- Figura con túnica (bell) + cabeza + nimbo opcional ---
@@ -126,17 +127,31 @@ export const Nacimiento: React.FC<{ cx: number; cy: number; escala?: number; e: 
     {/* Sagrada Familia */}
     <Figura x={-120} y={150} h={150} robe="#6b4a86" veil="#d9b3e0" halo lean={6} p={e.sagrada} />
     <Figura x={120} y={150} h={168} robe="#9a6a34" robe2="#b88a4a" halo lean={-4} p={e.sagrada} />
-    {/* pesebre + Niño */}
+    {/* pesebre (cuna de paja) — puede estar vacío hasta que llegue el Niño */}
     {e.pesebre > 0 && (() => {
       const s = back(e.pesebre);
+      const nv = e.nino ?? e.pesebre; // brillo de la cuna crece con el Niño
       return (
         <g transform={`translate(0 92) scale(${s})`} opacity={Math.min(1, e.pesebre * 2)} style={{ transformOrigin: "0px 0px" }}>
-          <circle cx={0} cy={-6} r={90} fill="url(#ninoGlow)" />
+          <circle cx={0} cy={-6} r={90} fill="url(#ninoGlow)" opacity={0.25 + 0.75 * Math.min(1, nv)} />
           <path d="M -60,30 L 60,30 L 44,-6 L -44,-6 Z" fill="#8a6230" />
           <path d="M -44,-6 L 44,-6 L 36,-20 L -36,-20 Z" fill="#e7cf84" />
           <line x1={-54} y1={30} x2={-30} y2={56} stroke="#6b4a24" strokeWidth={7} />
           <line x1={54} y1={30} x2={30} y2={56} stroke="#6b4a24" strokeWidth={7} />
-          <g transform="translate(0 -16)">
+        </g>
+      );
+    })()}
+    {/* Niño Jesús — separable: desciende y se posa en el pesebre */}
+    {(() => {
+      const nv = e.nino ?? e.pesebre;
+      if (nv <= 0) return null;
+      const s = back(e.pesebre > 0 ? e.pesebre : 1); // escala según la cuna ya montada
+      const prog = Math.min(1, nv);
+      const dy = (1 - back(prog)) * -78; // baja desde arriba
+      return (
+        <g transform={`translate(0 92) scale(${s})`} opacity={Math.min(1, nv * 2)} style={{ transformOrigin: "0px 0px" }}>
+          <circle cx={0} cy={-16} r={56} fill="url(#ninoGlow)" opacity={prog} />
+          <g transform={`translate(0 ${-16 + dy})`}>
             <circle cx={0} cy={0} r={13} fill="none" stroke="#f4c46a" strokeWidth={3} />
             <ellipse cx={0} cy={6} rx={22} ry={12} fill="#f7f1e2" />
             <circle cx={0} cy={-4} r={9} fill="#f3dcc0" />
