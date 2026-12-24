@@ -5,3 +5,9 @@ out/
 # temporales del montaje de voces (ffmpeg)
 voces-*/_*.mp3
 voces-*/_*.txt
+
+# temporales del montaje de voces (ffmpeg)
+_lvl-*.mp3
+_sil.mp3
+_list.txt
+_m*.mp3
