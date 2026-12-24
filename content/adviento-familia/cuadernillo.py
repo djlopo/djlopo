@@ -5,7 +5,10 @@ Diseño de poca tinta (fondo blanco, trazos finos), corona limpia."""
 import base64, os, math
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-B64 = base64.b64encode(open(os.path.join(HERE, "..", "remotion-adviento", "public", "adviento", "fonts", "f3.woff2"), "rb").read()).decode()
+_FONT = os.path.join(HERE, "..", "remotion-adviento", "public", "adviento", "fonts", "f3.woff2")
+if not os.path.exists(_FONT):  # el scratchpad original se borró; usar la copia durable del repo
+    _FONT = os.path.join(HERE, "..", "..", "remotion", "adviento", "public", "adviento", "fonts", "f3.woff2")
+B64 = base64.b64encode(open(_FONT, "rb").read()).decode()
 
 # ---------------------------------------------------------------- corona (icono)
 def corona_svg(encendidas=0, rosa_idx=2, blanca=False, size=172):
