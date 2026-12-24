@@ -1,3 +1,7 @@
 node_modules/
 out/
 *.log
+
+# temporales del montaje de voces (ffmpeg)
+voces-*/_*.mp3
+voces-*/_*.txt
