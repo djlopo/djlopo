@@ -28,20 +28,41 @@ export const SagradaDefs: React.FC = () => (
   </defs>
 );
 
-// --- Figura con túnica (bell) + cabeza + nimbo + velo opcional ---
-const Figura: React.FC<{ x: number; y: number; h?: number; w?: number; robe: string; robe2?: string; veil?: string; halo?: boolean; lean?: number; p: number }> =
-({ x, y, h = 130, w = 46, robe, robe2, veil, halo = false, lean = 0, p }) => {
+// --- Figura: túnica (bell) + manto + cuello + cabeza + nimbo + velo/pelo/barba + rostro sereno ---
+const Figura: React.FC<{ x: number; y: number; h?: number; w?: number; robe: string; robe2?: string; veil?: string; hair?: string; beard?: string; halo?: boolean; face?: boolean; lean?: number; p: number }> =
+({ x, y, h = 130, w = 46, robe, robe2, veil, hair, beard, halo = false, face = false, lean = 0, p }) => {
   if (p <= 0) return null;
   const s = back(p);
   const hr = w * 0.44;
+  const hcy = -h - hr * 0.5; // centro de la cabeza
+  const piel = "#e9c6a0", pielS = "#d9b088";
   return (
     <g transform={`translate(${x} ${y + (1 - s) * 40}) scale(${s}) rotate(${lean})`} style={{ transformOrigin: `0px ${y}px` }} opacity={Math.min(1, p * 2)}>
       <ellipse cx={0} cy={2} rx={w * 0.98} ry={11} fill="#000" opacity={0.22} />
-      <path d={`M ${-w},0 Q ${-w},${-h * 0.72} ${-w * 0.42},${-h * 0.93} Q 0,${-h} ${w * 0.42},${-h * 0.93} Q ${w},${-h * 0.72} ${w},0 Z`} fill={robe} />
-      {robe2 && <path d={`M ${-w * 0.9},0 Q ${-w * 0.5},${-h * 0.5} ${-w * 0.1},${-h * 0.2} L ${-w * 0.1},0 Z`} fill={robe2} opacity={0.75} />}
-      {halo && <circle cx={0} cy={-h - hr * 0.5} r={hr * 1.55} fill="none" stroke="#f4c46a" strokeWidth={5} opacity={0.92} />}
-      <circle cx={0} cy={-h - hr * 0.5} r={hr} fill="#edcfa8" />
-      {veil && <path d={`M ${-hr * 1.25},${-h - hr * 0.25} Q 0,${-h - hr * 2.2} ${hr * 1.25},${-h - hr * 0.25} Q ${hr * 0.9},${-h + hr * 0.25} 0,${-h + hr * 0.12} Q ${-hr * 0.9},${-h + hr * 0.25} ${-hr * 1.25},${-h - hr * 0.25} Z`} fill={veil} />}
+      {/* cuerpo (túnica) */}
+      <path d={`M ${-w},0 Q ${-w},${-h * 0.72} ${-w * 0.44},${-h * 0.92} Q 0,${-h} ${w * 0.44},${-h * 0.92} Q ${w},${-h * 0.72} ${w},0 Z`} fill={robe} />
+      {/* pliegue central suave */}
+      <path d={`M 0,${-h * 0.9} Q ${w * 0.06},${-h * 0.45} 0,0`} stroke="#000" strokeWidth={2} opacity={0.08} fill="none" />
+      {/* cuello */}
+      <rect x={-w * 0.17} y={hcy + hr * 0.45} width={w * 0.34} height={hr * 0.95} rx={w * 0.1} fill={pielS} />
+      {/* manto sobre los hombros */}
+      {robe2 && <path d={`M ${-w * 0.86},${-h * 0.72} Q 0,${-h * 0.99} ${w * 0.86},${-h * 0.72} L ${w * 0.62},${-h * 0.42} Q 0,${-h * 0.58} ${-w * 0.62},${-h * 0.42} Z`} fill={robe2} opacity={0.92} />}
+      {halo && <circle cx={0} cy={hcy} r={hr * 1.5} fill="none" stroke="#f4c46a" strokeWidth={5} opacity={0.9} />}
+      {/* pelo detrás (asoma por los lados) */}
+      {hair && <ellipse cx={0} cy={hcy + hr * 0.12} rx={hr * 1.12} ry={hr * 1.15} fill={hair} />}
+      {/* cabeza */}
+      <circle cx={0} cy={hcy} r={hr} fill={piel} />
+      {/* barba */}
+      {beard && <path d={`M ${-hr * 0.82},${hcy + hr * 0.05} Q ${-hr * 0.5},${hcy + hr * 1.6} 0,${hcy + hr * 1.62} Q ${hr * 0.5},${hcy + hr * 1.6} ${hr * 0.82},${hcy + hr * 0.05} Q 0,${hcy + hr * 0.7} ${-hr * 0.82},${hcy + hr * 0.05} Z`} fill={beard} />}
+      {/* rostro sereno: ojos bajos mirando al Niño */}
+      {face && (
+        <g stroke="#5b4636" strokeWidth={2.4} strokeLinecap="round" fill="none">
+          <path d={`M ${-hr * 0.42},${hcy + hr * 0.12} Q ${-hr * 0.26},${hcy + hr * 0.28} ${-hr * 0.1},${hcy + hr * 0.12}`} />
+          <path d={`M ${hr * 0.1},${hcy + hr * 0.12} Q ${hr * 0.26},${hcy + hr * 0.28} ${hr * 0.42},${hcy + hr * 0.12}`} />
+        </g>
+      )}
+      {/* velo (María) por encima */}
+      {veil && <path d={`M ${-hr * 1.3},${hcy + hr * 0.2} Q 0,${hcy - hr * 1.7} ${hr * 1.3},${hcy + hr * 0.2} Q ${hr * 1.02},${hcy - hr * 0.2} ${hr * 0.62},${hcy - hr * 0.55} Q 0,${hcy - hr * 0.8} ${-hr * 0.62},${hcy - hr * 0.55} Q ${-hr * 1.02},${hcy - hr * 0.2} ${-hr * 1.3},${hcy + hr * 0.2} Z`} fill={veil} />}
     </g>
   );
 };
@@ -55,41 +76,49 @@ export const Familia: React.FC<{ cx: number; cy: number; escala?: number; p: num
   const nv = clamp01(nino);
   const pm = ap(p, 0, 0.6);     // María
   const pj = ap(p, 0.18, 0.6);  // José
+  const pn = ap(p, 0.42, 0.6);  // Niño
   const halo = 0.7 + 0.3 * Math.sin(f * 0.06);
+  const MROBE = "#5b3f7a", MROBE2 = "#7a5aa0", MCUFF = "#6a4f8c";
+  const JROBE = "#9a6a34";
   return (
     <g transform={`translate(${cx} ${cy}) scale(${escala * resp})`} opacity={op} style={{ transformOrigin: `${cx}px ${cy}px` }}>
-      {/* aura familiar cálida */}
-      <circle cx={0} cy={-70} r={380} fill="url(#sfGlow)" opacity={0.4 + 0.3 * nv} />
+      {/* aura familiar cálida (contenida) */}
+      <circle cx={-6} cy={-36} r={248} fill="url(#sfGlow)" opacity={0.42 + 0.3 * nv} />
       {/* suelo */}
-      <ellipse cx={0} cy={152} rx={310 * Math.min(1, p * 1.6)} ry={34} fill="#000" opacity={0.28} />
-      {/* José, detrás-derecha, inclinado hacia su familia */}
-      <g transform={`rotate(-4 94 150)`}>
-        <Figura x={94} y={150} h={208} w={62} robe="#9a6a34" robe2="#b88a4a" halo lean={0} p={pj} />
-      </g>
-      {/* María, delante-izquierda, acunando */}
-      <g transform={`rotate(4 -94 150)`}>
-        <Figura x={-94} y={150} h={182} w={60} robe="#5b3f7a" robe2="#7a5aa0" veil="#dcb6e6" halo lean={0} p={pm} />
-      </g>
-      {/* Niño en brazos, al frente, a la altura del pecho (bajo los rostros) */}
-      {(() => {
-        const pn = ap(p, 0.4, 0.6);
-        if (pn <= 0) return null;
+      <ellipse cx={-6} cy={152} rx={300 * Math.min(1, p * 1.6)} ry={32} fill="#000" opacity={0.28} />
+      {/* cayado de José (detrás) */}
+      {pj > 0.3 && <path d="M 168,150 L 168,-150 Q 168,-176 146,-176" stroke="#6b4a24" strokeWidth={8} fill="none" strokeLinecap="round" opacity={Math.min(1, (pj - 0.3) * 3)} />}
+      {/* José, de pie detrás-derecha, barba y manto */}
+      <Figura x={78} y={150} h={206} w={60} robe={JROBE} robe2="#b88a4a" hair="#3a2a1a" beard="#5b4327" halo face lean={-2} p={pj} />
+      {/* brazo trasero de María (sostiene por detrás) */}
+      {pm > 0.3 && <path d="M -118,2 Q -78,46 -24,52" stroke={MROBE} strokeWidth={30} strokeLinecap="round" fill="none" opacity={Math.min(1, (pm - 0.3) * 3)} />}
+      {/* María, delante-izquierda, con velo */}
+      <Figura x={-82} y={150} h={176} w={62} robe={MROBE} robe2={MROBE2} veil="#dcb6e6" halo face lean={2} p={pm} />
+      {/* Niño acunado en el regazo, al frente */}
+      {pn > 0 && (() => {
         const s = back(pn);
         return (
-          <g transform={`translate(-6 44) scale(${s})`} opacity={Math.min(1, pn * 2)} style={{ transformOrigin: "0px 0px" }}>
-            <circle cx={6} cy={-4} r={86} fill="url(#sfNino)" opacity={0.45 + 0.55 * nv} />
-            {/* bulto compacto del Niño, ligeramente acunado */}
-            <g transform="rotate(-13)">
-              <ellipse cx={4} cy={0} rx={54} ry={37} fill="#f7f0de" />
-              <ellipse cx={4} cy={0} rx={54} ry={37} fill="none" stroke="#e7d4ad" strokeWidth={3.5} />
-              <path d="M -34,-6 Q 10,-20 50,-2" stroke="#e7d4ad" strokeWidth={3} fill="none" opacity={0.6} />
+          <g transform={`translate(-14 46) scale(${s})`} opacity={Math.min(1, pn * 2)} style={{ transformOrigin: "0px 0px" }}>
+            <circle cx={6} cy={-6} r={82} fill="url(#sfNino)" opacity={0.45 + 0.55 * nv} />
+            <g transform="rotate(-12)">
+              {/* fajas */}
+              <ellipse cx={4} cy={0} rx={52} ry={34} fill="#f7f0de" />
+              <ellipse cx={4} cy={0} rx={52} ry={34} fill="none" stroke="#e7d4ad" strokeWidth={3.5} />
+              <path d="M -32,-4 Q 12,-18 48,0" stroke="#e7d4ad" strokeWidth={3} fill="none" opacity={0.6} />
               {/* cabecita con nimbo */}
-              <circle cx={-44} cy={-2} r={22} fill="#f3dcc0" />
-              <circle cx={-44} cy={-2} r={32} fill="none" stroke="#f4c46a" strokeWidth={3.5} opacity={halo} />
+              <circle cx={-42} cy={-3} r={21} fill="#f0d3b2" />
+              <circle cx={-42} cy={-3} r={31} fill="none" stroke="#f4c46a" strokeWidth={3.5} opacity={halo} />
             </g>
           </g>
         );
       })()}
+      {/* antebrazo delantero de María, cruzando bajo el Niño + mano */}
+      {pn > 0.2 && (
+        <g opacity={Math.min(1, (pn - 0.2) * 3)}>
+          <path d="M -120,36 Q -54,96 36,70" stroke={MCUFF} strokeWidth={30} strokeLinecap="round" fill="none" />
+          <ellipse cx={40} cy={66} rx={16} ry={13} fill="#e9c6a0" />
+        </g>
+      )}
     </g>
   );
 };

@@ -62,7 +62,7 @@ const Central: React.FC<{ s: number; f: number }> = ({ s, f }) => {
   const famFadeMarca = 1 - e(s, FIN_SAG - 2.6, 0.55);
   const famOp = Math.max(ventana(s, -1, SC[4].b) * famOut, famIn8 * famFadeMarca);
   const nino = 0.5 + 0.5 * e(s, SC[3].a + 0.4, 1.6);     // el Niño brilla más al "crecer"
-  const zoom = 1.42 + 0.07 * e(s, SC[2].a, 16);
+  const zoom = 1.26 + 0.06 * e(s, SC[2].a, 16);
 
   const casaOp = ventana(s, SC[5].a, SC[5].b + 0.2, 0.5);
   const manosOp = ventana(s, SC[6].a, SC[6].b + 0.2, 0.5);
@@ -72,8 +72,8 @@ const Central: React.FC<{ s: number; f: number }> = ({ s, f }) => {
   return (
     <svg width={1080} height={1920} style={{ position: "absolute" }}>
       <SagradaDefs />
-      {famOp > 0.01 && <Estrella x={790} y={430} p={estrella} f={f} />}
-      {famOp > 0.01 && <Familia cx={CXY.cx} cy={CXY.cy} escala={zoom} p={famP} nino={nino} f={f} op={famOp} />}
+      {famOp > 0.01 && <Estrella x={858} y={636} p={estrella} f={f} />}
+      {famOp > 0.01 && <Familia cx={CXY.cx + 16} cy={CXY.cy} escala={zoom} p={famP} nino={nino} f={f} op={famOp} />}
       {casaOp > 0.01 && <g transform={`translate(${CXY.cx} ${CXY.cy}) scale(1.35)`} opacity={casaOp}><Casa p={e(s, SC[5].a + 0.2, 0.8)} f={f} /></g>}
       {manosOp > 0.01 && <g transform={`translate(${CXY.cx} ${CXY.cy}) scale(1.3)`} opacity={manosOp}><Manos p={e(s, SC[6].a + 0.2, 0.8)} f={f} /></g>}
       {mesaOp > 0.01 && <g transform={`translate(${CXY.cx} ${CXY.cy}) scale(1.3)`} opacity={mesaOp}><Mesa p={e(s, SC[7].a + 0.2, 0.8)} f={f} /></g>}
@@ -98,37 +98,37 @@ const S1: React.FC<{ s: number }> = ({ s }) => { const a = SC[1].a; return (
 const S2: React.FC<{ s: number }> = ({ s }) => { const a = SC[2].a; return (
   <AbsoluteFill style={{ opacity: ventana(s, SC[2].a, SC[2].b) }}>
     <Frase s={s} a={a + 0.2} top={270} texto="Huyeron de noche. Refugiados." oro={["Refugiados."]} size={66} />
-    <Frase s={s} a={a + 4.2} top={1360} texto="Tu familia también conoce el miedo… y sigue caminando" oro={["caminando"]} size={52} color={K.tenue} />
+    <Frase s={s} a={a + 4.2} top={510} texto="Tu familia también conoce el miedo… y sigue caminando" oro={["caminando"]} size={52} color={K.tenue} />
   </AbsoluteFill>
 ); };
 const S3: React.FC<{ s: number }> = ({ s }) => { const a = SC[3].a; return (
   <AbsoluteFill style={{ opacity: ventana(s, SC[3].a, SC[3].b) }}>
     <Frase s={s} a={a + 0.2} top={270} texto="José le enseñó el oficio" oro={["oficio"]} size={72} />
-    <Frase s={s} a={a + 3.2} top={1360} texto="y María lo guardaba todo en su corazón" rosa={["corazón"]} size={54} color={K.tenue} />
+    <Frase s={s} a={a + 3.2} top={510} texto="y María lo guardaba todo en su corazón" rosa={["corazón"]} size={54} color={K.tenue} />
   </AbsoluteFill>
 ); };
 const S4: React.FC<{ s: number }> = ({ s }) => { const a = SC[4].a; return (
   <AbsoluteFill style={{ opacity: ventana(s, SC[4].a, SC[4].b) }}>
     <Frase s={s} a={a + 0.2} top={270} texto="Y el Niño crecía" oro={["crecía"]} size={78} />
-    <Frase s={s} a={a + 2.4} top={1340} texto="en sabiduría, en estatura y en gracia" oro={["gracia"]} size={54} color={K.tenue} />
+    <Frase s={s} a={a + 2.4} top={510} texto="en sabiduría, en estatura y en gracia" oro={["gracia"]} size={54} color={K.tenue} />
   </AbsoluteFill>
 ); };
 const S5: React.FC<{ s: number }> = ({ s }) => { const a = SC[5].a; return (
   <AbsoluteFill style={{ opacity: ventana(s, SC[5].a, SC[5].b) }}>
     <Frase s={s} a={a + 0.2} top={250} texto="Tu casa es tierra sagrada" oro={["sagrada"]} size={72} />
-    <Frase s={s} a={a + 3.0} top={1360} texto="donde se perdona, se espera y se reza" oro={["perdona,"]} size={52} color={K.tenue} />
+    <Frase s={s} a={a + 3.0} top={510} texto="donde se perdona, se espera y se reza" oro={["perdona,"]} size={52} color={K.tenue} />
   </AbsoluteFill>
 ); };
 const S6: React.FC<{ s: number }> = ({ s }) => { const a = SC[6].a; return (
   <AbsoluteFill style={{ opacity: ventana(s, SC[6].a, SC[6].b) }}>
     <Frase s={s} a={a + 0.2} top={250} texto="No una familia perfecta" oro={["perfecta"]} size={74} />
-    <Frase s={s} a={a + 2.8} top={1340} texto="una familia que no se suelta de la mano" oro={["mano"]} size={54} color={K.tenue} />
+    <Frase s={s} a={a + 2.8} top={510} texto="una familia que no se suelta de la mano" oro={["mano"]} size={54} color={K.tenue} />
   </AbsoluteFill>
 ); };
 const S7: React.FC<{ s: number }> = ({ s }) => { const a = SC[7].a; return (
   <AbsoluteFill style={{ opacity: ventana(s, SC[7].a, SC[7].b) }}>
     <Frase s={s} a={a + 0.2} top={250} texto="Reza hoy por los tuyos" oro={["tuyos"]} size={76} />
-    <Frase s={s} a={a + 2.6} top={1340} texto="por los que están… y por los que ya nos faltan" oro={["faltan"]} size={52} color={K.tenue} />
+    <Frase s={s} a={a + 2.6} top={510} texto="por los que están… y por los que ya nos faltan" oro={["faltan"]} size={52} color={K.tenue} />
   </AbsoluteFill>
 ); };
 const Cierre: React.FC<{ s: number }> = ({ s }) => {
