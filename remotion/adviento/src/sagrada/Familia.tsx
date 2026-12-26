@@ -81,7 +81,7 @@ export const Familia: React.FC<{ cx: number; cy: number; escala?: number; p: num
   const MROBE = "#5b3f7a", MROBE2 = "#7a5aa0", MCUFF = "#6a4f8c";
   const JROBE = "#9a6a34";
   return (
-    <g transform={`translate(${cx} ${cy}) scale(${escala * resp})`} opacity={op} style={{ transformOrigin: `${cx}px ${cy}px` }}>
+    <g transform={`translate(${cx} ${cy}) scale(${escala * resp})`} opacity={op}>
       {/* aura familiar cálida (contenida) */}
       <circle cx={-6} cy={-36} r={248} fill="url(#sfGlow)" opacity={0.42 + 0.3 * nv} />
       {/* suelo */}

@@ -73,7 +73,7 @@ const Central: React.FC<{ s: number; f: number }> = ({ s, f }) => {
     <svg width={1080} height={1920} style={{ position: "absolute" }}>
       <SagradaDefs />
       {famOp > 0.01 && <Estrella x={858} y={636} p={estrella} f={f} />}
-      {famOp > 0.01 && <Familia cx={CXY.cx + 16} cy={CXY.cy} escala={zoom} p={famP} nino={nino} f={f} op={famOp} />}
+      {famOp > 0.01 && <Familia cx={CXY.cx} cy={CXY.cy + 60} escala={zoom} p={famP} nino={nino} f={f} op={famOp} />}
       {casaOp > 0.01 && <g transform={`translate(${CXY.cx} ${CXY.cy}) scale(1.35)`} opacity={casaOp}><Casa p={e(s, SC[5].a + 0.2, 0.8)} f={f} /></g>}
       {manosOp > 0.01 && <g transform={`translate(${CXY.cx} ${CXY.cy}) scale(1.3)`} opacity={manosOp}><Manos p={e(s, SC[6].a + 0.2, 0.8)} f={f} /></g>}
       {mesaOp > 0.01 && <g transform={`translate(${CXY.cx} ${CXY.cy}) scale(1.3)`} opacity={mesaOp}><Mesa p={e(s, SC[7].a + 0.2, 0.8)} f={f} /></g>}
