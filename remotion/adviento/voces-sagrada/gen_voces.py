@@ -13,7 +13,7 @@ SET_C = {"stability": 0.55, "similarity_boost": 0.85, "style": 0.14, "use_speake
 SET_J = {"stability": 0.52, "similarity_boost": 0.85, "style": 0.20, "use_speaker_boost": True, "speed": 1.0}
 
 LINEAS = [
-    (CARLOTA, SET_C, "Mañana la Iglesia celebra a una familia: la más pobre del mundo, y la más santa."),
+    (CARLOTA, SET_C, "Hoy la Iglesia celebra a una familia: la más pobre del mundo, y la más santa."),
     (JAVI,    SET_J, "La Sagrada Familia: Jesús, María y José. Dios no quiso nacer en un palacio, sino en un hogar."),
     (CARLOTA, SET_C, "No les fue fácil. Tuvieron que huir de noche, ser refugiados en tierra extraña. Tu familia también conoce el miedo, y sigue caminando."),
     (JAVI,    SET_J, "En Nazaret, José le enseñó a trabajar con las manos. Y María guardaba cada momento en su corazón."),
