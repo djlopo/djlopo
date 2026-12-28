@@ -59,6 +59,19 @@ export const Cine: React.FC<CineProps> = ({ intensidad = 1, grain = 0.07, vignet
       {/* God rays */}
       {rays && <AbsoluteFill style={{ overflow: "hidden" }}>{rayNodes}</AbsoluteFill>}
 
+      {/* Niebla volumétrica: bancos de bruma que derivan muy despacio */}
+      {Array.from({ length: 3 }, (_, i) => {
+        const y = 0.52 + i * 0.16;
+        const drift = Math.sin(s * 0.08 + i * 2) * 40;
+        return (
+          <div key={i} style={{
+            position: "absolute", left: -120 + drift, right: -120 - drift, top: `${y * 100}%`, height: 260,
+            background: `radial-gradient(60% 100% at 50% 50%, rgba(220,210,235,${(0.05 + 0.03 * i) * I}) 0%, rgba(220,210,235,0) 72%)`,
+            filter: "blur(26px)", mixBlendMode: "screen",
+          }} />
+        );
+      })}
+
       {/* Bloom suave en el centro-alto (donde vive la figura/el texto) */}
       <AbsoluteFill style={{ background: `radial-gradient(58% 40% at 50% 44%, rgba(255,232,186,${0.11 * I}) 0%, rgba(255,232,186,0) 70%)`, mixBlendMode: "screen" }} />
 
